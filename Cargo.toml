@@ -1,0 +1,32 @@
+[package]
+name         = "windows-eco"
+description  = "A safe, idiomatic Rust wrapper for the Windows Power Throttling API."
+version      = "0.1.0"
+authors      = ["kkent030315"]
+keywords     = ["windows", "eco"]
+readme       = "README.md"
+repository   = "https://github.com/kkent030315/windows-eco"
+license      = "MIT"
+exclude      = [".vscode/*", ".github/*"]
+edition      = "2024"
+rust-version = "1.90.0"
+
+[package.metadata.docs.rs]
+default-target = "x86_64-pc-windows-msvc"
+
+[lib]
+doctest = true
+
+[[example]]
+name = "ecoprocess"
+path = "examples/ecoprocess.rs"
+
+[dependencies]
+bitflags = "2.9"
+
+[target.'cfg(windows)'.dependencies]
+winver = "1"
+
+[target.'cfg(windows)'.dependencies.windows]
+version  = "0.62"
+features = ["Win32_Foundation", "Win32_System_Threading"]
